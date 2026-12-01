@@ -1,0 +1,20 @@
+use_default_settings: true
+
+general:
+  instance_name: "PrivateSearch"
+
+search:
+  safe_search: 0
+  autocomplete: "duckduckgo"
+  formats:
+    - html
+
+server:
+  # CHANGE THIS to any long random string
+  secret_key: "change-this-to-a-long-random-string"
+  limiter: false          # local use only, no bot limiter needed
+  image_proxy: true       # images are fetched via SearXNG, hiding your IP from image hosts
+  method: "POST"          # queries are not placed in URLs/logs
+
+ui:
+  static_use_hash: true

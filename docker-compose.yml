@@ -1,0 +1,11 @@
+services:
+  searxng:
+    image: searxng/searxng
+    container_name: private-searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # reachable only from this PC
+    volumes:
+      - ./searxng:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/

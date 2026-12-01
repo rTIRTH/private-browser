@@ -1,0 +1,19 @@
+# One domain per line (hosts-file format also works). Subdomains are blocked too.
+# Run `python update_blocklist.py` to download a large free list.
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+facebook.net
+connect.facebook.net
+adnxs.com
+scorecardresearch.com
+hotjar.com
+taboola.com
+outbrain.com
+criteo.com
+amazon-adsystem.com
+ads.twitter.com
+analytics.twitter.com
