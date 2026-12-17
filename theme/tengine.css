@@ -50,3 +50,11 @@ letter-spacing:-1px;color:var(--te-text)!important}
 .title,.title *,.index .title,#main_index .title,h1.title,#search_logo{background-image:none!important}
 .title::before,.title::after,#search_logo::before,#search_logo::after{content:none!important;display:none!important}
 .te-word,.te-word *{visibility:visible!important}
+
+/* Default-category chips on Preferences: clear on/off look (they are checkboxes; press Save to apply) */
+.category_checkbox label{border:1.5px solid transparent!important;border-radius:8px!important;
+padding:.35rem .6rem!important;cursor:pointer}
+.category_checkbox label:hover{background:var(--te-surface2)!important}
+.category_checkbox input:checked+label{border-color:var(--te-ac)!important;color:var(--te-acl)!important;box-shadow:none!important}
+.category_checkbox input:not(:checked)+label{border-color:transparent!important;color:var(--te-text)!important;box-shadow:none!important}
+.te-word.te-small{font-size:34px;gap:10px}

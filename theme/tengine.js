@@ -13,6 +13,14 @@
     document.querySelectorAll('.title, h1.title').forEach(function (e) {
       if (!e.dataset.te && /^\s*searxng\s*$/i.test(e.textContent)) { e.dataset.te = 1; e.innerHTML = WORD; }
     });
+    // Preferences / About pages show SearXNG's blue logo as an image in the header
+    document.querySelectorAll('img.logo, header img').forEach(function (img) {
+      if (img.dataset.te || !/searxng/i.test((img.getAttribute('src') || '') + (img.alt || ''))) return;
+      var s = document.createElement('span');
+      s.className = 'te-word te-small';
+      s.innerHTML = mark(36) + '<span>T-Engine</span>';
+      img.replaceWith(s);
+    });
     document.title = document.title.replace(/SearXNG|PrivateSearch/g, 'T-Engine');
   }
   function rename() {
