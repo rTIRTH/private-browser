@@ -1,0 +1,47 @@
+/* T-Engine theme for SearXNG. The desktop app overrides the --te-* variables
+   (accent color, light/dark) when you change them in the Appearance panel. */
+:root{--te-bg:#14151A;--te-surface:#1D1F26;--te-surface2:#2B2E39;--te-text:#E8E9EE;--te-muted:#9A9EAC;
+--te-border:#2E313C;--te-ac:#8B7CF6;--te-acl:#A99DFF;--te-onac:#14151A;color-scheme:dark;
+--color-base-font:var(--te-text);--color-base-background:var(--te-bg);--color-url-font:var(--te-muted);
+--color-result-link-font:var(--te-acl);--color-result-description-font:var(--te-muted);
+--color-search-background:var(--te-surface2);--color-search-border:var(--te-surface2);
+--color-search-font:var(--te-text);--color-btn-background:var(--te-ac);--color-btn-font:var(--te-onac)}
+@media (prefers-color-scheme:light){:root{--te-bg:#FFFFFF;--te-surface:#F1F2F6;--te-surface2:#E3E5EB;
+--te-text:#1B1D22;--te-muted:#5E6270;--te-border:#D2D6DF;--te-acl:#685DB9;color-scheme:light}}
+
+html,body{background:var(--te-bg)!important;color:var(--te-text)!important;
+font-family:"Segoe UI",Inter,system-ui,sans-serif}
+a,a:visited,.result a,.result h3 a{color:var(--te-acl)!important}
+#links_on_top a,#links_on_top a:visited,footer a{color:var(--te-text)!important}
+.result .url_wrapper,.result .url_wrapper a{color:var(--te-text)!important}
+.result .content,.result p.content,.result .engines,.result .engines span{color:var(--te-muted)!important}
+footer,footer p{color:var(--te-muted)!important}
+
+input,select,textarea{background:var(--te-surface2)!important;color:var(--te-text)!important;
+border:0!important;border-radius:8px!important}
+#search_form .search_box,.search_box{background:var(--te-surface2)!important;border:0!important;
+border-radius:14px!important;box-shadow:none!important}
+#search_form #q,#q{background:transparent!important;border-radius:14px!important}
+.search_box:focus-within{box-shadow:0 0 0 2px var(--te-ac)!important}
+
+button,input[type=submit],input[type=button],a.btn,.btn,.btn-primary{background:var(--te-ac)!important;
+color:var(--te-onac)!important;border:0!important;border-radius:10px!important}
+#search_form button,.search_box button{background:transparent!important;color:var(--te-text)!important}
+
+#categories button.category,button.category,.category label,.category_checkbox label{
+background:transparent!important;color:var(--te-text)!important;border:0!important;
+border-radius:8px!important;overflow:visible!important}
+button.category.selected,.category input:checked+label{color:var(--te-acl)!important;
+box-shadow:inset 0 0 0 1.5px var(--te-ac)!important}
+.category_name{color:inherit!important}
+
+.answer,#answers,.answer-container,.sidebar .answer,#sidebar .answer{background:var(--te-surface)!important;
+border-radius:12px!important;color:var(--te-text)!important}
+.infobox,#sidebar .infobox,#sidebar details,#sidebar summary{background:transparent!important;
+border-color:var(--te-border)!important;color:var(--te-text)!important}
+hr,.result,.tabs,#main_preferences .tabs{border-color:var(--te-border)!important}
+
+.te-mark .te-a{fill:var(--te-ac)}
+.te-mark .te-c{stroke:var(--te-bg)}
+.te-word{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:52px;
+letter-spacing:-1px;color:var(--te-text)!important}

@@ -1,0 +1,20 @@
+// T-Engine branding for SearXNG pages (logo + name). Colors come from tengine.css.
+(function () {
+  var P = '<path class="te-a" d="M16 3l11 4v8c0 7-4.6 12-11 14C9.6 27 5 22 5 15V7z"/>' +
+          '<circle class="te-c" cx="15" cy="14" r="4.5" fill="none" stroke-width="2.2"/>' +
+          '<path class="te-c" d="M18.5 17.5L22 21" stroke-width="2.2" stroke-linecap="round"/>';
+  function mark(s) {
+    return '<svg class="te-mark" width="' + s + '" height="' + s + '" viewBox="0 0 32 32">' + P + '</svg>';
+  }
+  var WORD = '<span class="te-word">' + mark(44) + '<span>T-Engine</span></span>';
+  function brand() {
+    var l = document.getElementById('search_logo');
+    if (l && !l.dataset.te) { l.dataset.te = 1; l.innerHTML = mark(34); }
+    document.querySelectorAll('.title, h1.title').forEach(function (e) {
+      if (!e.dataset.te && /^\s*searxng\s*$/i.test(e.textContent)) { e.dataset.te = 1; e.innerHTML = WORD; }
+    });
+    document.title = document.title.replace(/SearXNG|PrivateSearch/g, 'T-Engine');
+  }
+  brand();
+  document.addEventListener('DOMContentLoaded', brand);
+})();

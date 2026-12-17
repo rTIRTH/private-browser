@@ -3,9 +3,21 @@ services:
     image: searxng/searxng
     container_name: private-searxng
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"   # reachable only from this PC
     volumes:
       - ./searxng:/etc/searxng
     environment:
       - SEARXNG_BASE_URL=http://localhost:8080/
+
+  # Small proxy in front of SearXNG: adds the T-Engine theme to every page,
+  # so localhost:8080 looks the same in ANY browser. Reachable from this PC only.
+  proxy:
+    image: nginx:alpine
+    container_name: tengine-proxy
+    restart: unless-stopped
+    depends_on:
+      - searxng
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./theme:/theme:ro

@@ -204,31 +204,18 @@ function poll(){fetch('@home@/',{mode:'no-cors'}).then(function(){document.getEl
 </script></body></html>"""
 
 SEARX_CSS = """
-:root{--te-ac:@ac@;--te-acl:@acl@;color-scheme:@scheme@;
---color-base-font:@text@;--color-base-background:@bg@;--color-url-font:@muted@;--color-result-link-font:@acl@;
---color-result-description-font:@icon@;--color-search-background:@surface2@;--color-search-border:@surface2@;
---color-search-font:@text@;--color-btn-background:@ac@;--color-btn-font:@onac@;}
-html,body{background:@bg@ !important;color:@text@ !important}
-body a,body a:visited{color:@acl@}
-input,select,textarea{background:@surface2@ !important;color:@text@ !important;border:0 !important;border-radius:8px}
-#q,#search_form #q{border-radius:14px !important}
-button,input[type=submit],.btn,.btn-primary{background:@ac@ !important;color:@onac@ !important;border:0 !important;border-radius:10px !important}
-#search_form button,.search_box button{background:transparent !important;color:@text@ !important}
-.result,.answer,#answers,.infobox,details{background:transparent}
+:root{--te-bg:@bg@;--te-surface:@surface@;--te-surface2:@surface2@;--te-text:@text@;--te-muted:@muted@;
+--te-border:@border@;--te-ac:@ac@;--te-acl:@acl@;--te-onac:@onac@;color-scheme:@scheme@}
 """
 
+# The page theme itself lives in theme/tengine.css (served by the nginx proxy).
+# This script only passes the app's color + mode to it, so the Appearance panel works on search pages.
 SEARX_JS = """(function(){
 if(!(location.hostname==='localhost'&&location.port==='8080'))return;
-var css=%s,mark=%s,word=%s;
+var css=@css@;
 function apply(){var s=document.getElementById('te-style');if(!s){s=document.createElement('style');s.id='te-style';
 (document.head||document.documentElement).appendChild(s);}s.textContent=css;}
 apply();window.__teSetCss=function(c){css=c;apply();};
-function brand(){
-document.querySelectorAll('#search_logo').forEach(function(e){e.innerHTML=mark;});
-document.querySelectorAll('.title, h1.title, #main_index .title').forEach(function(e){
-if(!e.dataset.te&&/^\\s*searxng\\s*$/i.test(e.textContent)){e.dataset.te=1;e.innerHTML=word;}});
-document.title=document.title.replace(/SearXNG|PrivateSearch/g,'T-Engine');}
-brand();document.addEventListener('DOMContentLoaded',brand);
 })();"""
 
 
@@ -759,12 +746,8 @@ class MainWindow(QMainWindow):
         return fill(SEARX_CSS, self.pal, scheme="dark" if self.pal["dark"] else "light")
 
     def refresh_pages(self, first=False):
-        p = self.pal
-        mark = logo_svg("var(--te-ac)", p["bg"], 32)
-        word = ('<span style="display:inline-flex;align-items:center;gap:10px">' + logo_svg("var(--te-ac)", p["bg"], 44)
-                + '<span>T-Engine</span></span>')
         css = self.searx_css()
-        src = SEARX_JS % (json.dumps(css), json.dumps(mark), json.dumps(word))
+        src = SEARX_JS.replace("@css@", json.dumps(css))
         coll = self.profile.scripts()
         if self.script is not None:
             coll.remove(self.script)
