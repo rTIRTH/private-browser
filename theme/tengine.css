@@ -45,3 +45,8 @@ hr,.result,.tabs,#main_preferences .tabs{border-color:var(--te-border)!important
 .te-mark .te-c{stroke:var(--te-bg)}
 .te-word{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:52px;
 letter-spacing:-1px;color:var(--te-text)!important}
+
+/* hide SearXNG's own blue wordmark (it is a background image on the title) */
+.title,.title *,.index .title,#main_index .title,h1.title,#search_logo{background-image:none!important}
+.title::before,.title::after,#search_logo::before,#search_logo::after{content:none!important;display:none!important}
+.te-word,.te-word *{visibility:visible!important}
