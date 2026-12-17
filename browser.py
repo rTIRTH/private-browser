@@ -12,9 +12,10 @@ import threading
 from pathlib import Path
 from urllib.parse import quote_plus
 
-from PyQt6.QtCore import QBuffer, QByteArray, QIODevice, QPoint, QPointF, QRectF, QSize, Qt, QTimer, QUrl, pyqtSignal
+from PyQt6.QtCore import QBuffer, QByteArray, QDateTime, QIODevice, QPoint, QPointF, QRectF, QSize, Qt, QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import (QAction, QBrush, QColor, QGuiApplication, QIcon, QImage, QKeySequence,
                          QLinearGradient, QPainter, QPainterPath, QPen, QPixmap, QShortcut)
+from PyQt6.QtNetwork import QNetworkCookie
 from PyQt6.QtSvg import QSvgRenderer
 from PyQt6.QtWebEngineCore import (QWebEnginePage, QWebEngineProfile, QWebEngineScript, QWebEngineSettings,
                                    QWebEngineUrlRequestInterceptor, QWebEngineUrlScheme,
@@ -36,7 +37,7 @@ GENERIC_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 CONF_DIR = Path(os.environ.get("APPDATA") or (Path.home() / ".config")) / APP
 CONF_FILE = CONF_DIR / "settings.json"
 WALL_FILE = CONF_DIR / "wallpaper.jpg"
-DEFAULTS = {"accent": "#8B7CF6", "mode": "dark", "wallpaper": False}
+DEFAULTS = {"accent": "#8B7CF6", "mode": "dark", "wallpaper": False, "searx_prefs": ""}
 
 ICONS = {
     "back": '<path d="M15 6l-6 6 6 6"/>',
@@ -639,6 +640,10 @@ class MainWindow(QMainWindow):
         self.profile.setHttpUserAgent(GENERIC_UA)
         self.profile.setHttpAcceptLanguage("en-US,en")
         self.profile.cookieStore().setCookieFilter(lambda req: not req.thirdParty)
+        # The only cookie kept between runs: SearXNG's own "preferences" (language, categories...) on localhost
+        self.profile.cookieStore().cookieAdded.connect(self.on_cookie_added)
+        self.profile.cookieStore().cookieRemoved.connect(self.on_cookie_removed)
+        self.restore_prefs_cookie()
         s = self.profile.settings()
         s.setAttribute(QWebEngineSettings.WebAttribute.WebRTCPublicInterfacesOnly, True)
         s.setAttribute(QWebEngineSettings.WebAttribute.PluginsEnabled, False)
@@ -868,6 +873,34 @@ class MainWindow(QMainWindow):
 
     def update_status(self):
         self.status_right.setText(f"HTTPS only · 3rd-party cookies blocked · {self.interceptor.blocked_count} blocked")
+
+    @staticmethod
+    def _prefs_value(c):
+        if bytes(c.name()).decode("ascii", "ignore") == "preferences" and c.domain().lstrip(".") in LOCAL_HOSTS:
+            return bytes(c.value()).decode("ascii", "ignore")
+        return None
+
+    def on_cookie_added(self, c):
+        v = self._prefs_value(c)
+        if v and v != self.cfg.get("searx_prefs"):
+            self.cfg["searx_prefs"] = v
+            save_cfg(self.cfg)
+
+    def on_cookie_removed(self, c):
+        v = self._prefs_value(c)
+        if v and v == self.cfg.get("searx_prefs"):  # a reset, not a replacement
+            self.cfg["searx_prefs"] = ""
+            save_cfg(self.cfg)
+
+    def restore_prefs_cookie(self):
+        v = self.cfg.get("searx_prefs")
+        if not v:
+            return
+        c = QNetworkCookie(QByteArray(b"preferences"), QByteArray(v.encode("ascii", "ignore")))
+        c.setDomain("localhost")
+        c.setPath("/")
+        c.setExpirationDate(QDateTime.currentDateTime().addYears(1))
+        self.profile.cookieStore().setCookie(c, QUrl(HOME))
 
     def on_download(self, dl):
         dl.setDownloadDirectory(str(Path.home() / "Downloads"))

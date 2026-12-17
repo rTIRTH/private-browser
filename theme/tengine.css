@@ -17,14 +17,14 @@ a,a:visited,.result a,.result h3 a{color:var(--te-acl)!important}
 .result .content,.result p.content,.result .engines,.result .engines span{color:var(--te-muted)!important}
 footer,footer p{color:var(--te-muted)!important}
 
-input,select,textarea{background:var(--te-surface2)!important;color:var(--te-text)!important;
+input,select,textarea{background-color:var(--te-surface2)!important;color:var(--te-text)!important;
 border:0!important;border-radius:8px!important}
 #search_form .search_box,.search_box{background:var(--te-surface2)!important;border:0!important;
 border-radius:14px!important;box-shadow:none!important}
 #search_form #q,#q{background:transparent!important;border-radius:14px!important}
 .search_box:focus-within{box-shadow:0 0 0 2px var(--te-ac)!important}
 
-button,input[type=submit],input[type=button],a.btn,.btn,.btn-primary{background:var(--te-ac)!important;
+button,input[type=submit],input[type=button],input[type=reset],a.btn,.btn,.btn-primary,.button,a.button{background:var(--te-ac)!important;
 color:var(--te-onac)!important;border:0!important;border-radius:10px!important}
 #search_form button,.search_box button{background:transparent!important;color:var(--te-text)!important}
 

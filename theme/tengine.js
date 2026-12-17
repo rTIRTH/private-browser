@@ -15,6 +15,25 @@
     });
     document.title = document.title.replace(/SearXNG|PrivateSearch/g, 'T-Engine');
   }
-  brand();
-  document.addEventListener('DOMContentLoaded', brand);
+  function rename() {
+    // Only on SearXNG's own pages (never touch search results)
+    if (!/^\/(preferences|about|info|stats)?(\/.*)?$/.test(location.pathname)) return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (/SearXNG/.test(n.nodeValue) && p && !p.closest('footer,script,style,#results,.result,#sidebar,.infobox')) list.push(n);
+    }
+    list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/SearXNG/g, 'T-Engine'); });
+  }
+  function footer() {
+    var f = document.querySelector('footer');
+    if (f && !f.dataset.te) {
+      f.dataset.te = 1;
+      f.innerHTML = '<p>T-Engine: private search built on <a href="https://github.com/searxng/searxng">SearXNG</a> ' +
+        '(AGPL-3.0)<br><a href="https://github.com/rTIRTH/private-browser">Source code</a></p>';
+    }
+  }
+  function all() { brand(); rename(); footer(); }
+  all();
+  document.addEventListener('DOMContentLoaded', all);
 })();
