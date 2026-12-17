@@ -1,6 +1,6 @@
-# PrivateBrowser + SearXNG (college project)
+# T-Engine: private browser + SearXNG (college project)
 
-A privacy-focused browser (PyQt6 / Chromium) using a self-hosted SearXNG meta-search engine.
+T-Engine is a privacy-focused browser (PyQt6 / Chromium) with a self-hosted SearXNG meta-search engine.
 Everything is free and runs on your own PC.
 
 ## Setup
@@ -9,6 +9,8 @@ Everything is free and runs on your own PC.
 3. `pip install -r requirements.txt`
 4. (Optional) `python update_blocklist.py` for a ~80k-domain tracker/ad blocklist.
 5. `python browser.py`  - it starts SearXNG automatically (or run `docker compose up -d` yourself).
+
+Upgrading from an earlier version: also set `instance_name: "T-Engine"` in `searxng/settings.yml`.
 
 ## Privacy features
 - SearXNG on localhost (127.0.0.1 only): no accounts, no tracking, queries sent via POST, images proxied
@@ -19,6 +21,12 @@ Everything is free and runs on your own PC.
 - Generic user agent, WebRTC local-IP leak disabled, plugins off
 - Camera / mic / location / notification requests auto-denied
 - Live "blocked requests" counter
+
+## Appearance (palette button, top-right)
+- Upload your own wallpaper for the new-tab page
+- Pick any theme color: logo, tabs, links and buttons follow it, also on the search pages
+- Light mode, dark mode, or follow the system setting
+- Only these three choices are saved (in `%APPDATA%\\T-Engine`); history and cookies never are
 
 ## Shortcuts
 Ctrl+T new tab, Ctrl+W close tab, Ctrl+L focus address bar, F5 reload
